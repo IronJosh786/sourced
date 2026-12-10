@@ -1,6 +1,7 @@
 {
   "name": "sourced",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*"
   ],

@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const BASE = process.env.EVAL_URL ?? 'http://localhost:3000/api';
-const DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const DIR = import.meta.dirname;
 
 type Case = { question: string; expect: string };
 type Result = Case & { status: string; answer: string; draft: string; seconds: number; verdict: 'correct' | 'missed' | 'wrong' | 'refused' | 'leaked' };
