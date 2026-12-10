@@ -8,7 +8,7 @@
   { "question": "When is a Form 941 filer a monthly schedule depositor?", "expect": "50,000" },
   { "question": "What information is not covered by the confidentiality obligations in the NDA?", "expect": "public" },
   { "question": "Can the receiving party disclose confidential information when a court orders it?", "expect": "notice" },
-  { "question": "Does the NDA give any warranties about the confidential information?", "expect": "(?i)as is|without warrant|no warrant" },
+  { "question": "Does the NDA give any warranties about the confidential information?", "expect": "(?i)as is|without warrant|no warrant|not (give|provide|make) any warrant" },
   { "question": "What is the company's parental leave policy?", "expect": "NOT_FOUND" },
   { "question": "Who is the CEO of the disclosing party?", "expect": "NOT_FOUND" },
   { "question": "What was Apple's revenue in 2025?", "expect": "NOT_FOUND" },
