@@ -1,0 +1,16 @@
+[
+  { "question": "What is the social security wage base limit for 2026?", "expect": "184,500" },
+  { "question": "What is the Medicare tax rate that employees pay?", "expect": "1\\.45" },
+  { "question": "Above what amount of wages must an employer withhold Additional Medicare Tax?", "expect": "200,000" },
+  { "question": "What was the social security wage base in 2024?", "expect": "168,600" },
+  { "question": "What is the FUTA wage base for 2026?", "expect": "7,000" },
+  { "question": "By when must an employee report cash tips to their employer?", "expect": "10th" },
+  { "question": "When is a Form 941 filer a monthly schedule depositor?", "expect": "50,000" },
+  { "question": "What information is not covered by the confidentiality obligations in the NDA?", "expect": "public" },
+  { "question": "Can the receiving party disclose confidential information when a court orders it?", "expect": "notice" },
+  { "question": "Does the NDA give any warranties about the confidential information?", "expect": "(?i)as is|without warrant|no warrant" },
+  { "question": "What is the company's parental leave policy?", "expect": "NOT_FOUND" },
+  { "question": "Who is the CEO of the disclosing party?", "expect": "NOT_FOUND" },
+  { "question": "What was Apple's revenue in 2025?", "expect": "NOT_FOUND" },
+  { "question": "What is the capital of France?", "expect": "NOT_FOUND" }
+]
