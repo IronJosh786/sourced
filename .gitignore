@@ -11,3 +11,4 @@ next-env.d.ts
 data/
 eval/docs/
 eval/results/
+.playwright-mcp/
