@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { currentVersion } from '@/lib/format';
 import type { DocumentItem, Turn } from '@/lib/types';
 import { AnswerView } from './AnswerView';
+import { ScopePicker } from './ScopePicker';
 
 type Props = {
   turns: Turn[];
@@ -129,20 +130,7 @@ export function Chat({ turns, documents, busy, onAsk, onStop, onUploadClick }: P
             aria-label="Your question"
           />
           <div className="flex items-center justify-between gap-2 px-1 pt-1">
-            <select
-              value={scope}
-              onChange={(e) => setScope(e.target.value)}
-              disabled={!ready.length}
-              className="max-w-[60%] truncate rounded-lg bg-zinc-100 px-2.5 py-1.5 text-xs font-medium text-zinc-700 outline-none hover:bg-zinc-200"
-              aria-label="Documents to search"
-            >
-              <option value="">All documents</option>
-              {ready.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.title}
-                </option>
-              ))}
-            </select>
+            <ScopePicker value={scope} options={ready} onChange={setScope} disabled={!ready.length} />
             {busy ? (
               <button type="button" onClick={onStop} className="grid size-9 place-items-center rounded-xl bg-zinc-900 text-white hover:bg-zinc-700" aria-label="Stop">
                 <Square className="size-3.5 fill-current" />
