@@ -32,6 +32,7 @@ export async function convert(filePath: string, filename: string, pageRange?: [n
   form.append('table_mode', 'accurate');
   form.append('abort_on_error', 'true');
   form.append('md_page_break_placeholder', PAGE_BREAK);
+  form.append('md_compact_tables', 'true');
   if (pageRange) {
     form.append('page_range', String(pageRange[0]));
     form.append('page_range', String(pageRange[1]));

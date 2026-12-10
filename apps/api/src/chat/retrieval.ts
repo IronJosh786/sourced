@@ -17,7 +17,7 @@ export type Source = {
 
 const CANDIDATES = 20;
 const RRF_K = 60;
-export const MAX_SOURCES = 6;
+export const MAX_SOURCES = 5;
 
 export function keywordQuery(question: string) {
   const words = [...new Set(question.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])];

@@ -37,7 +37,7 @@ describe('chunkPages', () => {
     const sentence = 'The supplier shall maintain insurance coverage at all times. ';
     const chunks = chunkPages([{ page: null, markdown: sentence.repeat(200) }]);
     expect(chunks.length).toBeGreaterThan(1);
-    expect(chunks.every((c) => c.content.length <= 2400)).toBe(true);
+    expect(chunks.every((c) => c.content.length <= 1600)).toBe(true);
     expect(chunks.map((c) => c.content).join(' ').match(/insurance/g)).toHaveLength(200);
   });
 

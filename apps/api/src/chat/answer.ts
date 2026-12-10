@@ -29,7 +29,10 @@ export function buildMessages(question: string, sources: Source[]): ChatMessage[
     .join('\n\n');
   return [
     { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: `Sources:\n\n${context}\n\nQuestion: ${question}` },
+    {
+      role: 'user',
+      content: `Sources:\n\n${context}\n\nQuestion: ${question}\n\nAnswer only from the sources above. End every sentence with the number of the source it comes from, for example: "The deposit is due within 30 days [2]." If the sources do not answer the question, reply with exactly ${NOT_FOUND}.`,
+    },
   ];
 }
 

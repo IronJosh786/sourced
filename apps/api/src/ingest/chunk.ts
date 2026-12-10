@@ -9,8 +9,8 @@ export type Chunk = {
 
 type Block = { page: number | null; kind: 'heading' | 'table' | 'text'; text: string };
 
-const TARGET_CHARS = 2400;
-const MIN_CHARS = 500;
+const TARGET_CHARS = 1600;
+const MIN_CHARS = 400;
 
 function toBlocks(pages: Page[]): Block[] {
   const blocks: Block[] = [];
