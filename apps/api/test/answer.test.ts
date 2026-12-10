@@ -29,6 +29,16 @@ describe('checkAnswer', () => {
     expect(checkAnswer(' NOT_FOUND ', sources, 'Who is the landlord?')).toEqual({ status: 'not_found' });
   });
 
+  it('treats a bare citation with no words as no answer', () => {
+    expect(checkAnswer('[1]', sources, 'q')).toEqual({ status: 'not_found' });
+    expect(checkAnswer('Yes [1][2].', sources, 'q')).toEqual({ status: 'not_found' });
+  });
+
+  it('treats a lone "the sources do not say" sentence as no answer', () => {
+    expect(checkAnswer('The sources do not provide information on parental leave [1].', sources, 'q')).toEqual({ status: 'not_found' });
+    expect(checkAnswer('Rent is $1,250 [1]. The sources do not mention parking [2].', sources, 'q')).toMatchObject({ status: 'answered' });
+  });
+
   it('rejects an answer without citations', () => {
     expect(checkAnswer('Rent is $1,250.', sources, 'q')).toMatchObject({ status: 'unverified' });
   });

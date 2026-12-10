@@ -31,7 +31,7 @@ export function buildMessages(question: string, sources: Source[]): ChatMessage[
     { role: 'system', content: SYSTEM_PROMPT },
     {
       role: 'user',
-      content: `Sources:\n\n${context}\n\nQuestion: ${question}\n\nAnswer only from the sources above. End every sentence with the number of the source it comes from, for example: "The deposit is due within 30 days [2]." If the sources do not answer the question, reply with exactly ${NOT_FOUND}.`,
+      content: `Sources:\n\n${context}\n\nQuestion: ${question}\n\nAnswer using only the sources above, citing the source number in square brackets after each sentence, like [1].`,
     },
   ];
 }
@@ -54,6 +54,12 @@ function numbersIn(text: string) {
 export function checkAnswer(raw: string, sources: Source[], question: string): Verdict {
   const answer = normalizeCitations(raw.trim());
   if (!answer || answer.toUpperCase().includes(NOT_FOUND)) return { status: 'not_found' };
+
+  const words = answer.replace(/\[\d+\]/g, ' ').trim();
+  if ((words.match(/\p{L}{2,}/gu) ?? []).length < 2) return { status: 'not_found' };
+  if (/^[^.!?]*\b(do|does|did) not (contain|provide|mention|include|say|specify|state|cover|address)\b[^.!?]*[.!?]?$/i.test(words)) {
+    return { status: 'not_found' };
+  }
 
   const cited = [...new Set([...answer.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))];
   if (!cited.length) return { status: 'unverified', reason: 'The answer did not point to any source.' };
