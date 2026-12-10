@@ -40,8 +40,9 @@ export async function* chatStream(messages: ChatMessage[], signal?: AbortSignal)
   }
 }
 
-export async function chat(messages: ChatMessage[]) {
-  const response = await ollama('/api/chat', { model: config.chatModel, messages, stream: false, options: OPTIONS });
+export async function chat(messages: ChatMessage[], signal?: AbortSignal, maxTokens = OPTIONS.num_predict) {
+  const options = { ...OPTIONS, num_predict: maxTokens };
+  const response = await ollama('/api/chat', { model: config.chatModel, messages, stream: false, options }, signal);
   return ((await response.json()) as { message: { content: string } }).message.content;
 }
 

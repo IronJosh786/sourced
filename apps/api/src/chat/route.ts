@@ -1,6 +1,7 @@
 import { Router, type Response } from 'express';
 import { asUser } from '../db.ts';
 import { chatStream, embedQuery } from '../llm.ts';
+import { asQuestion } from '../priority.ts';
 import { buildMessages, checkAnswer } from './answer.ts';
 import { retrieve, type Source } from './retrieval.ts';
 
@@ -38,27 +39,29 @@ chatRouter.post('/', async (req, res) => {
   });
 
   try {
-    send(res, 'status', { stage: 'searching' });
-    const embedding = await embedQuery(question.trim());
-    const result = await asUser(req.userId, async (db) => {
-      const { rowCount } = await db.query(`select 1 from document_versions where status = 'ready' limit 1`);
-      return rowCount ? retrieve(db, question.trim(), embedding, (documentId as string | undefined) ?? null) : null;
+    await asQuestion(async () => {
+      send(res, 'status', { stage: 'searching' });
+      const embedding = await embedQuery(question.trim());
+      const result = await asUser(req.userId, async (db) => {
+        const { rowCount } = await db.query(`select 1 from document_versions where status = 'ready' limit 1`);
+        return rowCount ? retrieve(db, question.trim(), embedding, (documentId as string | undefined) ?? null) : null;
+      });
+
+      if (!result) return send(res, 'done', { status: 'no_documents' });
+      if (!result.confident || !result.sources.length) {
+        send(res, 'sources', result.sources.slice(0, 3).map(publicSource));
+        return send(res, 'done', { status: 'not_found' });
+      }
+
+      send(res, 'sources', result.sources.map(publicSource));
+      send(res, 'status', { stage: 'answering' });
+      let answer = '';
+      for await (const token of chatStream(buildMessages(question.trim(), result.sources), abort.signal)) {
+        answer += token;
+        send(res, 'token', token);
+      }
+      send(res, 'done', checkAnswer(answer, result.sources, question));
     });
-
-    if (!result) return send(res, 'done', { status: 'no_documents' });
-    if (!result.confident || !result.sources.length) {
-      send(res, 'sources', result.sources.slice(0, 3).map(publicSource));
-      return send(res, 'done', { status: 'not_found' });
-    }
-
-    send(res, 'sources', result.sources.map(publicSource));
-    send(res, 'status', { stage: 'answering' });
-    let answer = '';
-    for await (const token of chatStream(buildMessages(question.trim(), result.sources), abort.signal)) {
-      answer += token;
-      send(res, 'token', token);
-    }
-    send(res, 'done', checkAnswer(answer, result.sources, question));
   } catch (error) {
     if (!abort.signal.aborted) {
       console.error('Chat failed:', error instanceof Error ? error.message : error);
