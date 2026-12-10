@@ -15,14 +15,7 @@ type Props = {
   onUploadClick: () => void;
 };
 
-const EXAMPLES = ['What is the notice period for termination?', 'Summarise the key figures in the latest report.', 'Who is responsible for approving expenses?'];
-
-function EmptyState({ hasDocuments, hasReady, onUploadClick, onPick }: {
-  hasDocuments: boolean;
-  hasReady: boolean;
-  onUploadClick: () => void;
-  onPick: (q: string) => void;
-}) {
+function EmptyState({ hasDocuments, hasReady, onUploadClick }: { hasDocuments: boolean; hasReady: boolean; onUploadClick: () => void }) {
   if (!hasDocuments) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center py-16 text-center">
@@ -57,15 +50,6 @@ function EmptyState({ hasDocuments, hasReady, onUploadClick, onPick }: {
           <p className="mt-1 text-xs leading-relaxed text-zinc-500">If the documents don’t say it, you’ll be told instead of getting a guess.</p>
         </div>
       </div>
-      {hasReady && (
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {EXAMPLES.map((q) => (
-            <button key={q} onClick={() => onPick(q)} className="rounded-full bg-white px-3 py-1.5 text-xs text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50 hover:text-zinc-900">
-              {q}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -105,7 +89,7 @@ export function Chat({ turns, documents, busy, onAsk, onStop, onUploadClick }: P
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8 sm:px-6">
           {turns.length === 0 ? (
-            <EmptyState hasDocuments={documents.length > 0} hasReady={ready.length > 0} onUploadClick={onUploadClick} onPick={setQuestion} />
+            <EmptyState hasDocuments={documents.length > 0} hasReady={ready.length > 0} onUploadClick={onUploadClick} />
           ) : (
             turns.map((turn) => <AnswerView key={turn.id} turn={turn} />)
           )}
@@ -133,7 +117,13 @@ export function Chat({ turns, documents, busy, onAsk, onStop, onUploadClick }: P
             }}
             rows={1}
             maxLength={1000}
-            placeholder={ready.length ? 'Ask a question about your documents…' : 'Upload a document to start asking questions'}
+            placeholder={
+              ready.length
+                ? 'Ask a question about your documents…'
+                : documents.length
+                  ? 'You can ask as soon as a document is ready'
+                  : 'Upload a document to start asking questions'
+            }
             disabled={!ready.length}
             className="block w-full resize-none bg-transparent px-2 py-2 text-[15px] outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed"
             aria-label="Your question"

@@ -15,7 +15,7 @@ const MAX_MB = 50;
 
 const isPending = (d: DocumentItem) =>
   d.versions.some(
-    (v) => v.status === 'queued' || v.status === 'processing' || (v.status === 'ready' && !v.summary && Date.now() - Date.parse(v.createdAt) < 30 * 60 * 1000),
+    (v) => v.status === 'queued' || v.status === 'processing' || (v.status === 'ready' && v.summary === null &&Date.now() - Date.parse(v.createdAt) < 30 * 60 * 1000),
   );
 
 export function Workspace({ user }: { user: User }) {
@@ -26,7 +26,8 @@ export function Workspace({ user }: { user: User }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [replaceCandidate, setReplaceCandidate] = useState<{ file: File; document: DocumentItem } | null>(null);
+  const [replaceQueue, setReplaceQueue] = useState<{ file: File; document: DocumentItem }[]>([]);
+  const replaceCandidate = replaceQueue[0] ?? null;
   const [deleteCandidate, setDeleteCandidate] = useState<DocumentItem | null>(null);
   const [accountDialog, setAccountDialog] = useState(false);
   const [password, setPassword] = useState('');
@@ -81,11 +82,13 @@ export function Workspace({ user }: { user: User }) {
   }
 
   function handleFiles(files: FileList | File[]) {
+    const matches: { file: File; document: DocumentItem }[] = [];
     for (const file of Array.from(files)) {
       const existing = documents?.find((d) => d.title.toLowerCase() === titleOf(file.name));
-      if (existing) setReplaceCandidate({ file, document: existing });
+      if (existing) matches.push({ file, document: existing });
       else upload(file);
     }
+    if (matches.length) setReplaceQueue((queue) => [...queue, ...matches]);
   }
 
   async function confirmDelete() {
@@ -299,16 +302,17 @@ export function Workspace({ user }: { user: User }) {
       </main>
 
       <Dialog
+        key={replaceQueue.length}
         open={!!replaceCandidate}
         title="Is this a new version?"
-        onClose={() => setReplaceCandidate(null)}
+        onClose={() => setReplaceQueue((queue) => queue.slice(1))}
         actions={
           <>
             <button
               className={buttonStyles.secondary}
               onClick={() => {
                 if (replaceCandidate) upload(replaceCandidate.file);
-                setReplaceCandidate(null);
+                setReplaceQueue((queue) => queue.slice(1));
               }}
             >
               Keep both
@@ -317,7 +321,7 @@ export function Workspace({ user }: { user: User }) {
               className={buttonStyles.primary}
               onClick={() => {
                 if (replaceCandidate) upload(replaceCandidate.file, replaceCandidate.document.id);
-                setReplaceCandidate(null);
+                setReplaceQueue((queue) => queue.slice(1));
               }}
             >
               Replace with new version

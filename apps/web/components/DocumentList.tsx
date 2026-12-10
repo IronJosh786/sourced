@@ -69,8 +69,8 @@ function DocumentRow({ document, onReplace, onDelete, onRetry }: { document: Doc
       {open && (
         <div className="space-y-3 px-3 pb-3 text-sm">
           {current?.summary ? (
-            <p className="leading-relaxed text-zinc-600">{current.summary}</p>
-          ) : current ? (
+            <p className="line-clamp-6 leading-relaxed text-zinc-600">{current.summary}</p>
+          ) : current?.summary === null ? (
             <p className="flex items-center gap-2 text-zinc-400">
               <Loader2 className="size-3.5 animate-spin" /> Writing a short summary…
             </p>
