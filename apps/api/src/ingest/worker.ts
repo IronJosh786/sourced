@@ -39,10 +39,10 @@ async function extractPages(job: Job, version: Version, filePath: string): Promi
   }
   const pageCount = await pdfPageCount(await readFile(filePath));
   const pages: Page[] = [];
-  for (let first = 1; first <= pageCount; first += config.pagesPerBatch) {
-    const last = Math.min(first + config.pagesPerBatch - 1, pageCount);
-    await setProgress(job, `Reading pages ${first}–${last} of ${pageCount}`);
-    pages.push(...pagesFrom(await convert(filePath, version.filename, [first, last]), first));
+  // One page per request: Docling sometimes drops the page-break marker, which shifts every later page number.
+  for (let page = 1; page <= pageCount; page++) {
+    await setProgress(job, `Reading page ${page} of ${pageCount}`);
+    pages.push({ page, markdown: (await convert(filePath, version.filename, [page, page])).join('\n\n') });
   }
   return { pages, pageCount };
 }

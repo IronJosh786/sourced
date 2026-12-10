@@ -11,5 +11,4 @@ export const config = {
   secureCookies: env.COOKIE_SECURE === 'true',
   maxUploadBytes: Number(env.MAX_UPLOAD_MB ?? 50) * 1024 * 1024,
   minSimilarity: Number(env.MIN_SIMILARITY ?? 0.5),
-  pagesPerBatch: Number(env.PAGES_PER_BATCH ?? 10),
 };
