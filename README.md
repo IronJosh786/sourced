@@ -8,9 +8,11 @@ It all runs locally with Docker. No API keys, no external services, your files n
 
 ## Running it
 
-You need Docker (Docker Desktop on Windows/macOS) with around 8 GB of memory available to it and about 25 GB of free disk.
+You need Git and Docker (Docker Desktop on Windows/macOS) with around 8 GB of memory available to it and about 25 GB of free disk. You don't need Node or `npm install` to run it; everything is built inside Docker.
 
 ```bash
+git clone https://github.com/IronJosh786/sourced.git
+cd sourced
 docker compose up -d
 ```
 
@@ -76,6 +78,8 @@ eval/         Question set and script for measuring answer quality
 ```
 
 ## Tests
+
+The tests run on your machine, outside Docker, so for these you need Node 24 and an `npm install` first.
 
 ```bash
 npm install
