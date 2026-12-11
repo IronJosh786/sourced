@@ -57,7 +57,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-zinc-500">Contracts, policies, manuals, reports — PDF, Word, PowerPoint, Excel, text.</p>
+        <p className="relative text-xs text-zinc-500">Manuals, contracts, statements, notes, papers — PDF, Word, PowerPoint, Excel, text.</p>
       </section>
 
       <main className="flex items-center justify-center px-6 py-12">
@@ -80,7 +80,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm shadow-xs outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/10"
-                placeholder="you@company.com"
+                placeholder="you@example.com"
               />
             </label>
             <label className="block">

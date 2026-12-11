@@ -25,7 +25,7 @@ function EmptyState({ hasDocuments, hasReady, onUploadClick }: { hasDocuments: b
         </span>
         <h2 className="mt-6 text-xl font-semibold tracking-tight">Start by uploading a document</h2>
         <p className="mt-2 text-sm leading-relaxed text-zinc-500">
-          Contracts, policies, manuals or reports — PDF, Word, PowerPoint, Excel or text, up to 50 MB. Long PDFs with tables are fine.
+          Manuals, contracts, statements, notes or papers — PDF, Word, PowerPoint, Excel or text, up to 50 MB. Long PDFs with tables are fine.
         </p>
         <button onClick={onUploadClick} className="mt-6 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-zinc-800">
           Upload a document
